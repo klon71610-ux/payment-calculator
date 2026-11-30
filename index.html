@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#111318">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-title" content="Мої виплати">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#151a20">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Виплати">
+  <title>Калькулятор виплат</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ОБЛІК ВИПЛАТ</p>
+        <h1>Мої виплати</h1>
+      </div>
+      <div class="brand-mark" aria-hidden="true">₴</div>
+    </header>
+
+    <section class="total-card" aria-live="polite">
+      <p class="card-label">ЗАГАЛЬНА СУМА ЗА МІСЯЦЬ</p>
+      <strong class="total-amount" id="monthTotal">0 ₴</strong>
+      <div class="total-meta">
+        <span id="selectedMonthName">Оберіть місяць</span>
+        <span id="monthOperationCount">0 операцій</span>
+      </div>
+    </section>
+
+    <section id="monthsView" class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">КАЛЕНДАР</p>
+          <h2>Оберіть місяць</h2>
+        </div>
+        <span class="muted small">12 місяців</span>
+      </div>
+      <div class="months-grid" id="monthsGrid"></div>
+    </section>
+
+    <section id="monthDetailView" class="hidden">
+      <div class="section-heading month-heading">
+        <button id="backToMonths" class="back-button" type="button" aria-label="Назад до місяців">‹</button>
+        <div class="month-title-wrap">
+          <p class="eyebrow">ОБРАНИЙ МІСЯЦЬ</p>
+          <h2 id="calendarMonth">Січень</h2>
+        </div>
+        <span class="muted small" id="monthDaysLabel"></span>
+      </div>
+
+      <section class="panel calendar-panel">
+        <div class="calendar-grid" id="calendarGrid" aria-label="Календар місяця"></div>
+        <div class="calendar-legend">
+          <span><i class="legend-dot red"></i> 1 000 ₴</span>
+          <span><i class="legend-dot green"></i> 3 333 ₴</span>
+          <span><i class="legend-check">✓</i> Завдання відмічено</span>
+        </div>
+        <p class="calendar-hint">Оберіть день, щоб внести або переглянути виплату.</p>
+      </section>
+
+      <section class="panel operations-section">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow">ОБРАНИЙ ДЕНЬ</p>
+            <h2 id="selectedDate">Оберіть день</h2>
+          </div>
+          <span id="selectedDayAmount" class="day-total">—</span>
+        </div>
+
+        <div class="operation-buttons">
+          <button class="operation-btn payment-1000" id="add1000" type="button">
+            <span class="operation-icon">+</span><span>1 000 ₴</span>
+          </button>
+          <button class="operation-btn cancellation" id="cancelMission" type="button">
+            <span class="operation-icon">↻</span><span>Відміна місії</span>
+          </button>
+          <button class="operation-btn payment-3333" id="add3333" type="button">
+            <span class="operation-icon">+</span><span>3 333 ₴</span>
+          </button>
+        </div>
+        <p class="operation-hint" id="operationHint">
+          Натискання кнопки відмічає день. На один день діє одна виплата; нова операція замінює попередню.
+        </p>
+      </section>
+
+      <section class="panel history-section">
+        <div class="section-heading compact-heading">
+          <h2>Історія місяця</h2>
+          <span class="history-count" id="historyCount">0</span>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="empty-history">За цей місяць операцій поки немає</div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>PAYMENT CALCULATOR</span>
+      <span>Дані зберігаються локально на цьому пристрої</span>
+    </footer>
+  </main>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./service-worker.js")
+      .then(() => {
+        console.log("PWA успішно підключено");
+      })
+      .catch((error) => {
+        console.error("Помилка PWA:", error);
+      });
+  });
+}
+</script>
+</body>
+</html>
