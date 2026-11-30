@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Мої виплати">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+
+  <title>Мої виплати</title>
+</head>
+<body>
+
+<main class="app">
+
+  <header class="header">
+    <div>
+      <p class="eyebrow">ОБЛІК ВИПЛАТ</p>
+      <h1>Мої виплати</h1>
+    </div>
+
+    <div class="total-card">
+      <span>Сума за місяць</span>
+      <strong id="monthTotal">0 ₴</strong>
+    </div>
+  </header>
+
+  <section id="monthsView">
+
+    <div class="section-heading">
+      <div>
+        <h2>Календар</h2>
+        <p>Обери рік і місяць</p>
+      </div>
+    </div>
+
+    <div class="year-selector">
+      <button id="prevYear" type="button">‹</button>
+      <strong id="selectedYear">2026</strong>
+      <button id="nextYear" type="button">›</button>
+    </div>
+
+    <div id="monthsGrid" class="months-grid"></div>
+
+  </section>
+
+  <section id="calendarView" class="hidden">
+
+    <div class="calendar-heading">
+      <button id="backToMonths" type="button">← Місяці</button>
+
+      <div>
+        <h2 id="calendarTitle">Місяць</h2>
+        <p id="calendarSubtitle"></p>
+      </div>
+    </div>
+
+    <div class="calendar-card">
+
+      <div class="weekdays">
+        <span>Пн</span>
+        <span>Вт</span>
+        <span>Ср</span>
+        <span>Чт</span>
+        <span>Пт</span>
+        <span>Сб</span>
+        <span>Нд</span>
+      </div>
+
+      <div id="calendarDays" class="calendar-days"></div>
+
+    </div>
+
+    <div class="legend">
+      <span><i class="red-dot"></i> 1000 ₴</span>
+      <span><i class="green-dot"></i> 3333 ₴</span>
+      <span>✓ Виконано</span>
+    </div>
+
+    <div class="actions-card">
+
+      <p class="selected-label">
+        Обраний день:
+        <strong id="selectedDateLabel">Не обрано</strong>
+      </p>
+
+      <div class="action-buttons">
+
+        <button id="add1000" class="red-button">
+          1000 ₴
+        </button>
+
+        <button id="cancelMission" class="cancel-button">
+          Відміна місії
+        </button>
+
+        <button id="add3333" class="green-button">
+          3333 ₴
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="history-card">
+      <h3>Виплати за місяць</h3>
+      <div id="monthHistory"></div>
+    </div>
+
+  </section>
+
+  <footer>
+    Дані зберігаються локально на пристрої
+  </footer>
+
+</main>
+
+<script src="./script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error(error));
+  });
+}
+</script>
+
+</body>
+</html>

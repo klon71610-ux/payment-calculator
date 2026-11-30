@@ -1,0 +1,359 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #111318;
+  --panel: #1b1f28;
+  --panel2: #252b37;
+  --text: #ffffff;
+  --muted: #9ca5b5;
+  --red: #d94b55;
+  --green: #269b68;
+  --gold: #e3bd69;
+  --border: #303746;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.app {
+  max-width: 620px;
+  margin: auto;
+  padding: 24px 16px 35px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.total-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: right;
+  min-width: 120px;
+}
+
+.total-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.total-card strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--gold);
+  font-size: 19px;
+}
+
+.section-heading {
+  margin-bottom: 15px;
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+/* Вибір року */
+
+.year-selector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  padding: 12px;
+  margin-bottom: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.year-selector strong {
+  color: var(--gold);
+  font-size: 26px;
+  min-width: 80px;
+  text-align: center;
+}
+
+.year-selector button {
+  width: 42px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: var(--panel2);
+  color: white;
+  font-size: 28px;
+}
+
+/* Місяці */
+
+.months-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.month-button {
+  min-height: 76px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  color: white;
+  padding: 10px 5px;
+}
+
+.month-button strong {
+  display: block;
+  font-size: 14px;
+}
+
+.month-button span {
+  display: block;
+  color: var(--gold);
+  margin-top: 7px;
+  font-size: 12px;
+}
+
+/* Календар */
+
+.calendar-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.calendar-heading h2 {
+  margin: 0;
+}
+
+.calendar-heading p {
+  margin: 4px 0;
+  color: var(--muted);
+}
+
+#backToMonths {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: white;
+}
+
+.calendar-card,
+.actions-card,
+.history-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.weekdays {
+  margin-bottom: 10px;
+}
+
+.weekdays span {
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+}
+
+.day-btn,
+.empty-day {
+  aspect-ratio: 1;
+  min-width: 0;
+}
+
+.day-btn {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel2);
+  color: white;
+  font-size: 14px;
+}
+
+.day-btn.selected {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.day-btn.status-1000 {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.day-btn.status-3333 {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.day-check {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* Легенда */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 14px 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.red-dot,
+.green-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.red-dot {
+  background: var(--red);
+}
+
+.green-dot {
+  background: var(--green);
+}
+
+/* Кнопки виплат */
+
+.actions-card {
+  margin-bottom: 14px;
+}
+
+.selected-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.selected-label strong {
+  color: white;
+}
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: 7px;
+}
+
+.action-buttons button {
+  min-height: 48px;
+  border: none;
+  border-radius: 11px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.red-button {
+  background: var(--red);
+}
+
+.green-button {
+  background: var(--green);
+}
+
+.cancel-button {
+  background: #414958;
+  border: 1px solid #687080 !important;
+}
+
+/* Історія */
+
+.history-card {
+  margin-top: 14px;
+}
+
+.history-card h3 {
+  margin-top: 0;
+  font-size: 15px;
+}
+
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.history-row strong {
+  color: var(--gold);
+}
+
+.empty-history {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+footer {
+  margin-top: 24px;
+  color: #778091;
+  text-align: center;
+  font-size: 11px;
+}
+
+@media (max-width: 380px) {
+  .app {
+    padding: 18px 12px;
+  }
+
+  .action-buttons {
+    grid-template-columns: 1fr;
+  }
+}
