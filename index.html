@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <title>Калькулятор виплат</title>
+
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <header>
+        <h1>КАЛЬКУЛЯТОР ВИПЛАТ</h1>
+        <p>Облік місячних виплат</p>
+    </header>
+
+    <section class="year-selector">
+        <button id="prevYear">❮</button>
+        <h2 id="selectedYear"></h2>
+        <button id="nextYear">❯</button>
+    </section>
+
+    <main id="monthsView">
+        <h2>Календар місяців</h2>
+        <div id="monthsGrid" class="months-grid"></div>
+    </main>
+
+    <main id="calendarView" hidden>
+
+        <button id="backToMonths" class="back-button">
+            ← До місяців
+        </button>
+
+        <h2 id="currentMonthTitle"></h2>
+
+        <section class="total-card">
+            <p>Сума за місяць</p>
+
+            <div class="total-line">
+                <strong id="monthTotal">0 ₴</strong>
+                <button id="editMonthTotal" class="edit-button">✏️</button>
+            </div>
+
+            <div id="editTotalBox" hidden>
+                <input
+                    type="number"
+                    id="manualMonthTotal"
+                    placeholder="Введи суму"
+                    min="0"
+                >
+
+                <button id="saveMonthTotal">Зберегти</button>
+                <button id="cancelMonthTotal">Скасувати</button>
+                <button id="resetMonthTotal">Автоматично</button>
+            </div>
+        </section>
+
+        <div class="weekdays">
+            <span>Пн</span>
+            <span>Вт</span>
+            <span>Ср</span>
+            <span>Чт</span>
+            <span>Пт</span>
+            <span>Сб</span>
+            <span>Нд</span>
+        </div>
+
+        <div id="calendarDays" class="calendar-days"></div>
+
+        <section class="actions">
+            <button id="btn1000" class="action red">1000 ₴</button>
+            <button id="btnCancel" class="action orange">Відміна місії</button>
+            <button id="btn3333" class="action green">3333 ₴</button>
+            <button id="btnZero" class="action gray">0 ₴</button>
+        </section>
+
+        <p class="hint">
+            Вибери число, а потім дію.
+        </p>
+
+        <section class="history-card">
+            <h3>Історія місяця</h3>
+            <div id="monthHistory"></div>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="./script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js");
+    });
+}
+</script>
+
+</body>
+</html>
