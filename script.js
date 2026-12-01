@@ -18,20 +18,26 @@ let selectedYear = Math.max(
 let selectedMonth = null;
 let selectedDay = null;
 
-let data = JSON.parse(
-  localStorage.getItem(STORAGE_KEY) ||
-  localStorage.getItem(OLD_KEY) ||
-  "{}"
+function readStorage(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch (error) {
+    return fallback;
+  }
+}
+
+let data = readStorage(
+  STORAGE_KEY,
+  readStorage(OLD_KEY, {})
 );
 
-let manualTotals = JSON.parse(
-  localStorage.getItem(MANUAL_KEY) || "{}"
-);
+let manualTotals = readStorage(MANUAL_KEY, {});
 
 function saveData() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   localStorage.setItem(MANUAL_KEY, JSON.stringify(manualTotals));
-  localStorage.setItem(YEAR_KEY, selectedYear);
+  localStorage.setItem(YEAR_KEY, String(selectedYear));
 }
 
 function monthKey(year, month) {
@@ -62,9 +68,8 @@ function getMonthTotal(year, month) {
   }
 
   let total = 0;
-  const days = getMonthDays(year, month);
 
-  for (let day = 1; day <= days; day++) {
+  for (let day = 1; day <= getMonthDays(year, month); day++) {
     total += Number(getDay(year, month, day).amount) || 0;
   }
 
@@ -87,6 +92,7 @@ function formatMoney(value) {
 
 function renderMonths() {
   document.getElementById("yearLabel").textContent = selectedYear;
+
   document.getElementById("annualTotal").textContent =
     formatMoney(getYearTotal(selectedYear));
 
@@ -95,6 +101,7 @@ function renderMonths() {
 
   months.forEach((name, month) => {
     const card = document.createElement("button");
+
     card.type = "button";
     card.className = "month-card";
 
@@ -103,9 +110,7 @@ function renderMonths() {
       <strong>${formatMoney(getMonthTotal(selectedYear, month))}</strong>
     `;
 
-    card.addEventListener("click", () => {
-      openMonth(month);
-    });
+    card.addEventListener("click", () => openMonth(month));
 
     grid.appendChild(card);
   });
@@ -317,98 +322,9 @@ function renderHistory() {
 
 function changeYear(step) {
   selectedYear = Math.max(2026, selectedYear + step);
+
   saveData();
   renderMonths();
-}
-
-function buildAnnualReport() {
-  let rows = "";
-
-  for (let month = 0; month < 12; month++) {
-    let daysHtml = "";
-
-    for (let day = 1; day <= getMonthDays(selectedYear, month); day++) {
-      const item = getDay(selectedYear, month, day);
-
-      if (item.status) {
-        let status = item.status;
-
-        if (status === "1000") status = "1000 ₴";
-        if (status === "3333") status = "3333 ₴";
-        if (status === "mission-cancelled") status = "Відміна місії";
-        if (status === "cancelled") status = "Скасовано";
-
-        daysHtml += `
-          <tr>
-            <td>${day}</td>
-            <td>${status}</td>
-            <td>${formatMoney(item.amount)}</td>
-          </tr>
-        `;
-      }
-    }
-
-    rows += `
-      <section class="report-month">
-        <h2>${months[month]}</h2>
-        <p>Сума за місяць: <strong>${formatMoney(getMonthTotal(selectedYear, month))}</strong></p>
-        <table>
-          <thead>
-            <tr><th>День</th><th>Операція</th><th>Сума</th></tr>
-          </thead>
-          <tbody>
-            ${daysHtml || '<tr><td colspan="3">Операцій немає</td></tr>'}
-          </tbody>
-        </table>
-      </section>
-    `;
-  }
-
-  return `
-    <div id="pdfReportView">
-      <div class="report-toolbar">
-        <button type="button" id="backToCalculator">← НАЗАД</button>
-        <button type="button" id="savePdfButton">ЗБЕРЕГТИ PDF</button>
-      </div>
-
-      <div class="report-content">
-        <h1>РІЧНИЙ ФІНАНСОВИЙ ЗВІТ</h1>
-        <h2>ВИПЛАТИ ЗА ${selectedYear} РІК</h2>
-        <div class="report-total">
-          ЗАГАЛЬНА СУМА ЗА РІК:
-          <strong>${formatMoney(getYearTotal(selectedYear))}</strong>
-        </div>
-        ${rows}
-      </div>
-    </div>
-  `;
-}
-
-function exportAnnualPDF() {
-  const app = document.querySelector(".app");
-
-  if (!app) return;
-
-  let report = document.getElementById("pdfReportView");
-
-  if (!report) {
-    report = document.createElement("div");
-    report.id = "pdfReportView";
-    app.appendChild(report);
-  }
-
-  report.outerHTML = buildAnnualReport();
-
-  document.querySelector(".app").classList.add("report-mode");
-
-  document.getElementById("backToCalculator").addEventListener("click", () => {
-    document.querySelector(".app").classList.remove("report-mode");
-    document.getElementById("pdfReportView")?.remove();
-  });
-
-  document.getElementById("savePdfButton").addEventListener("click", () => {
-    window.print();
-  });
 }
 
 document.getElementById("prevYear").addEventListener("click", () => {
@@ -433,7 +349,5 @@ document.getElementById("btnCancel").addEventListener("click", cancelMission);
 document.getElementById("btnZero").addEventListener("click", cancelDay);
 
 document.getElementById("monthTotal").addEventListener("click", editMonthTotal);
-
-document.getElementById("exportPDF").addEventListener("click", exportAnnualPDF);
 
 renderMonths();
