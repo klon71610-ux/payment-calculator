@@ -1,0 +1,366 @@
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg: #171c17;
+  --panel: #242c23;
+  --panel-light: #303a2d;
+  --olive: #66764b;
+  --olive-light: #879b60;
+  --sand: #c5b58a;
+  --text: #e9e8d8;
+  --muted: #a4aa94;
+  --border: #485341;
+  --red: #b84236;
+  --green: #638c48;
+  --orange: #b77a32;
+  --gray: #727a70;
+}
+
+body {
+  margin: 0;
+  padding: 15px;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at top, #303a2c 0%, transparent 65%),
+    var(--bg);
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  max-width: 650px;
+  margin: auto;
+}
+
+.header {
+  text-align: center;
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--olive-light);
+  border-radius: 10px;
+  background: var(--panel-light);
+  color: var(--sand);
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.header h1 {
+  font-size: 21px;
+  letter-spacing: 2px;
+  margin: 0;
+  color: var(--sand);
+}
+
+.header p {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+.year-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  margin: 22px 0;
+}
+
+.year-panel button {
+  width: 45px;
+  height: 43px;
+  border: 1px solid var(--olive-light);
+  border-radius: 8px;
+  background: var(--panel-light);
+  color: var(--sand);
+  font-size: 26px;
+}
+
+.year-panel h2 {
+  font-size: 26px;
+  color: var(--sand);
+}
+
+.annual-card {
+  padding: 22px;
+  border: 1px solid var(--olive);
+  border-left: 5px solid var(--olive-light);
+  border-radius: 8px;
+  text-align: center;
+  background: linear-gradient(135deg, #303a2b, #20281f);
+  margin-bottom: 25px;
+}
+
+.annual-card span,
+.annual-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.annual-card strong {
+  display: block;
+  margin: 12px 0;
+  font-size: 30px;
+  color: var(--sand);
+}
+
+.section-title {
+  font-size: 17px;
+  color: var(--sand);
+  letter-spacing: 1px;
+  margin: 20px 0 13px;
+  text-transform: uppercase;
+}
+
+.months-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.month-card {
+  min-height: 90px;
+  padding: 13px 5px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--panel);
+  font-size: 13px;
+}
+
+.month-card strong {
+  display: block;
+  margin-top: 10px;
+  color: var(--olive-light);
+  font-size: 14px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.back-button {
+  padding: 12px 16px;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text);
+  background: var(--panel-light);
+  font-weight: bold;
+}
+
+.month-title {
+  text-align: center;
+  color: var(--sand);
+  font-size: 23px;
+  letter-spacing: 1px;
+}
+
+.total-card {
+  padding: 20px 12px;
+  margin: 17px 0;
+  border: 1px solid var(--olive);
+  border-radius: 8px;
+  text-align: center;
+  background: var(--panel);
+}
+
+.total-card span,
+.total-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.total-number {
+  display: block;
+  width: 100%;
+  padding: 12px 5px;
+  border: none;
+  background: transparent;
+  color: var(--sand);
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.weekdays {
+  margin: 18px 0 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.calendar-day {
+  min-width: 0;
+  min-height: 49px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #293127;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.calendar-day.selected {
+  outline: 2px solid var(--sand);
+  outline-offset: 1px;
+}
+
+.calendar-day.paid1000 {
+  background: var(--red);
+  border-color: #d66a5e;
+  color: white;
+}
+
+.calendar-day.paid3333 {
+  background: var(--green);
+  border-color: #91b875;
+  color: white;
+}
+
+.calendar-day.cancelled {
+  background: var(--gray);
+  border-color: #a4aa9e;
+  color: white;
+}
+
+.calendar-day.mission-cancelled {
+  background: var(--orange);
+  border-color: #d7a25e;
+  color: white;
+}
+
+.calendar-day:disabled {
+  visibility: hidden;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.action {
+  min-height: 52px;
+  border: 1px solid #ffffff20;
+  border-radius: 7px;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: .5px;
+}
+
+.red {
+  background: var(--red);
+}
+
+.green {
+  background: var(--green);
+}
+
+.orange {
+  background: var(--orange);
+}
+
+.gray {
+  background: var(--gray);
+}
+
+.history-panel {
+  padding: 16px;
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.history-panel h3 {
+  margin-top: 0;
+  color: var(--sand);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.history-item {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:active {
+  transform: scale(.97);
+  filter: brightness(1.15);
+}
+
+@media (max-width: 380px) {
+  body {
+    padding: 10px;
+  }
+
+  .calendar-day {
+    min-height: 43px;
+    font-size: 12px;
+  }
+
+  .months-grid {
+    gap: 7px;
+  }
+}
+
+/* Кнопка експорту PDF — верхній правий кут */
+#exportPDF {
+  position: fixed;
+  top: 105px;
+  right: 18px;
+  z-index: 9999;
+
+  width: auto;
+  min-width: 76px;
+  padding: 12px 16px;
+
+  background: #66764b;
+  color: #f1e6c5;
+  border: 1px solid #879b60;
+  border-radius: 12px;
+
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+
+#exportPDF:active {
+  background: #879b60;
+  transform: scale(0.96);
+}
+
