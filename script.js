@@ -35,7 +35,7 @@ let year = Number.isFinite(savedYear) && savedYear >= MIN_YEAR
 let selectedMonth = new Date().getMonth();
 let selectedDay = null;
 
-// Перенесення старих записів без видалення
+// Перенесення старих записів
 Object.keys(oldPayments).forEach(key => {
   if (!(key in payments)) {
     payments[key] = oldPayments[key];
@@ -100,7 +100,7 @@ function getYearTotal(y) {
   return total;
 }
 
-// Рендер року
+// Відображення року
 function renderYear() {
   document.getElementById("yearLabel").textContent = year;
 
@@ -292,7 +292,7 @@ function cancelMission() {
   renderYear();
 }
 
-// Редагування загальної суми місяця
+// Редагування місячної суми
 function editMonthTotal() {
   const current = getMonthTotal(year, selectedMonth);
 
@@ -374,7 +374,7 @@ document.getElementById("backButton").addEventListener("click", () => {
   renderYear();
 });
 
-// Керування кнопками
+// Кнопки
 document.getElementById("monthTotal")
   .addEventListener("click", editMonthTotal);
 
@@ -390,7 +390,11 @@ document.getElementById("btnCancel")
 document.getElementById("btnZero")
   .addEventListener("click", cancelPayment);
 
-// Формування річного PDF
+
+// ==================================================
+// PDF ЗВІТ
+// ==================================================
+
 function exportAnnualPDF() {
   const reportYear = year;
   const monthlyRows = [];
@@ -437,123 +441,132 @@ function exportAnnualPDF() {
   }
 
   const report = `
-  <!DOCTYPE html>
-  <html lang="uk">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PAYMENT_REPORT_${reportYear}</title>
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAYMENT_REPORT_${reportYear}</title>
 
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        color: #222;
-        padding: 25px;
-        font-size: 12px;
-      }
+<style>
+body {
+  font-family: Arial, sans-serif;
+  color: #222;
+  padding: 20px;
+  font-size: 12px;
+}
 
-      h1 {
-        text-align: center;
-        color: #66764b;
-      }
+h1 {
+  text-align: center;
+  color: #66764b;
+}
 
-      h2 {
-        margin-top: 30px;
-        border-bottom: 2px solid #66764b;
-        padding-bottom: 8px;
-      }
+h2 {
+  margin-top: 30px;
+  border-bottom: 2px solid #66764b;
+  padding-bottom: 8px;
+}
 
-      .toolbar {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 25px;
-      }
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 25px;
+}
 
-      .toolbar button {
-        padding: 12px;
-        border: 1px solid #66764b;
-        border-radius: 7px;
-        background: #303a2d;
-        color: white;
-        font-weight: bold;
-      }
+.toolbar button {
+  padding: 12px;
+  border: 1px solid #66764b;
+  border-radius: 7px;
+  background: #303a2d;
+  color: white;
+  font-weight: bold;
+}
 
-      .total {
-        text-align: center;
-        font-size: 24px;
-        font-weight: bold;
-        margin: 25px 0;
-        padding: 20px;
-        background: #e5e9df;
-      }
+.total {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 25px 0;
+  padding: 20px;
+  background: #e5e9df;
+}
 
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 25px;
-      }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 25px;
+}
 
-      th, td {
-        border: 1px solid #aaa;
-        padding: 8px;
-        text-align: left;
-      }
+th, td {
+  border: 1px solid #aaa;
+  padding: 8px;
+  text-align: left;
+}
 
-      th {
-        background: #e5e9df;
-      }
+th {
+  background: #e5e9df;
+}
 
-      @media print {
-        body { padding: 0; }
-        .toolbar { display: none; }
-        tr { break-inside: avoid; }
-      }
-    </style>
-  </head>
+@media print {
+  body {
+    padding: 0;
+  }
 
-  <body>
+  .toolbar {
+    display: none !important;
+  }
 
-    <div class="toolbar">
-      <button onclick="location.href='./'">
-        ← НАЗАД ДО КАЛЬКУЛЯТОРА
-      </button>
+  tr {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
 
-      <button onclick="window.print()">
-        ЗБЕРЕГТИ PDF
-      </button>
-    </div>
+<body>
 
-    <h1>Виплата пенсії по БР</h1>
+<div class="toolbar">
+  <button type="button" id="backToCalculator">
+    ← НАЗАД ДО КАЛЬКУЛЯТОРА
+  </button>
 
-    <h2>РІЧНИЙ ЗВІТ ЗА ${reportYear} РІК</h2>
+  <button type="button" id="savePdfButton">
+    ↓ ЗБЕРЕГТИ PDF
+  </button>
+</div>
 
-    <div class="total">
-      ЗАГАЛЬНА СУМА: ${formatMoney(annualTotal)}
-    </div>
+<h1>PAYMENT CALCULATOR</h1>
 
-    <h2>ПІДСУМКИ ЗА МІСЯЦЯМИ</h2>
+<h2>РІЧНИЙ ЗВІТ ЗА ${reportYear} РІК</h2>
 
-    <table>
-      <tr><th>Місяць</th><th>Сума</th></tr>
-      ${monthlyRows.join("")}
-    </table>
+<div class="total">
+  ЗАГАЛЬНА СУМА: ${formatMoney(annualTotal)}
+</div>
 
-    <h2>ДЕТАЛІЗАЦІЯ ЗА ДНЯМИ</h2>
+<h2>ПІДСУМКИ ЗА МІСЯЦЯМИ</h2>
 
-    <table>
-      <tr><th>Дата</th><th>Статус</th><th>Сума</th></tr>
-      ${dailyRows.join("")}
-    </table>
+<table>
+<tr><th>Місяць</th><th>Сума</th></tr>
+${monthlyRows.join("")}
+</table>
 
-  </body>
-  </html>
-  `;
+<h2>ДЕТАЛІЗАЦІЯ ЗА ДНЯМИ</h2>
 
+<table>
+<tr><th>Дата</th><th>Статус</th><th>Сума</th></tr>
+${dailyRows.join("")}
+</table>
+
+</body>
+</html>
+`;
+
+  // Відкриваємо звіт у новій вкладці
   const printWindow = window.open("", "_blank");
 
   if (!printWindow) {
-    alert("Дозволь відкриття нового вікна для створення PDF.");
+    alert("Браузер заблокував нове вікно. Дозволь спливаючі вікна або відкрий сайт у Safari.");
     return;
   }
 
@@ -561,14 +574,24 @@ function exportAnnualPDF() {
   printWindow.document.write(report);
   printWindow.document.close();
 
-  setTimeout(() => {
-    printWindow.focus();
-  }, 500);
+  // Кнопка повернення
+  printWindow.document.getElementById("backToCalculator")
+    .addEventListener("click", () => {
+      printWindow.location.href = "./";
+    });
+
+  // Друк запускається безпосередньо після натискання кнопки
+  printWindow.document.getElementById("savePdfButton")
+    .addEventListener("click", () => {
+      printWindow.focus();
+      printWindow.print();
+    });
 }
 
-// Підключення кнопки PDF
+// Кнопка PDF
 document.getElementById("exportPDF")
   .addEventListener("click", exportAnnualPDF);
 
-// Запуск
+// Запуск калькулятора
 renderYear();
+
