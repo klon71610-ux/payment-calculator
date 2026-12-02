@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#66764b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PAYMENTS">
+  <meta name="description" content="Автономний калькулятор виплат">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+  <title>Виплата пенсії БР</title>
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">₴</div>
+        <div>
+          <h1>Виплата пенсії БР</h1>
+          <p>MILITARY EDITION / OFFLINE</p>
+        </div>
+      </div>
+      <div class="status-indicator">
+        <span class="status-dot"></span>
+        <span id="connectionStatus">OFFLINE READY</span>
+      </div>
+    </header>
+
+    <!-- ГОЛОВНИЙ ЕКРАН: МІСЯЦІ -->
+    <main id="monthsScreen">
+
+      <section class="year-panel">
+        <div class="section-label">РОЗРАХУНКОВИЙ ПЕРІОД</div>
+        <select id="yearSelect" aria-label="Вибір року"></select>
+      </section>
+
+      <section class="annual-panel">
+        <div>
+          <div class="section-label">ЗАГАЛЬНА СУМА ЗА РІК</div>
+          <div class="annual-caption">СУМА ВСІХ 12 МІСЯЦІВ</div>
+        </div>
+        <div class="annual-value">
+          <span id="annualTotal">0</span>
+          <small>₴</small>
+        </div>
+      </section>
+
+      <section class="months-section">
+        <div class="section-heading">
+          <h2>МІСЯЦІ</h2>
+          <span id="monthCounter">12 ПЕРІОДІВ</span>
+        </div>
+
+        <div id="monthsGrid" class="months-grid"></div>
+      </section>
+
+      <footer class="footer">
+        Усі крім крім нас , ви не ми!
+      </footer>
+    </main>
+
+    <!-- ОКРЕМИЙ ЕКРАН МІСЯЦЯ -->
+    <main id="monthScreen" class="screen-hidden">
+
+      <button id="backToMonths" class="back-button">
+        ← ДО МІСЯЦІВ
+      </button>
+
+      <section class="month-header">
+        <div class="section-label">ОБРАНИЙ ПЕРІОД</div>
+        <h2 id="currentMonthName">СІЧЕНЬ 2026</h2>
+      </section>
+
+      <button id="monthTotalButton" class="month-total-panel">
+        <div>
+          <div class="section-label">ПІДСУМОК МІСЯЦЯ</div>
+          <div class="edit-hint">НАТИСНІТЬ ДЛЯ КОРИГУВАННЯ</div>
+        </div>
+        <div class="month-total-value">
+          <span id="monthTotal">0</span>
+          <small>₴</small>
+        </div>
+      </button>
+
+      <section class="calendar-panel">
+        <div class="section-heading">
+          <h3>КАЛЕНДАР ОПЕРАЦІЙ</h3>
+          <span>ПН — НД</span>
+        </div>
+
+        <div class="weekdays">
+          <span>ПН</span>
+          <span>ВТ</span>
+          <span>СР</span>
+          <span>ЧТ</span>
+          <span>ПТ</span>
+          <span>СБ</span>
+          <span>НД</span>
+        </div>
+
+        <div id="calendarDays" class="calendar-grid"></div>
+
+        <div class="legend">
+          <span><i class="legend-red"></i> 1000</span>
+          <span><i class="legend-green"></i> 3333</span>
+          <span><i class="legend-orange"></i> СКАСУВАННЯ</span>
+          <span><i class="legend-gray"></i> 0</span>
+        </div>
+      </section>
+
+      <section class="operation-panel">
+        <div class="section-heading">
+          <h3>УПРАВЛІННЯ ОПЕРАЦІЯМИ</h3>
+        </div>
+
+        <div class="selected-date">
+          <span>ОБРАНА ДАТА</span>
+          <strong id="selectedDate">—</strong>
+        </div>
+
+        <div id="selectedDayStatus" class="day-status">
+          ОПЕРАЦІЮ НЕ ВИБРАНО
+        </div>
+
+        <div class="operation-grid">
+          <button id="btn1000" class="operation-button red-button">
+            <strong>1000 ₴</strong>
+            <small>ВИПЛАТА</small>
+          </button>
+
+          <button id="btn3333" class="operation-button green-button">
+            <strong>3333 ₴</strong>
+            <small>ВИПЛАТА</small>
+          </button>
+
+          <button id="btnCancel" class="operation-button orange-button">
+            <strong>СКАСУВАТИ</strong>
+            <small>МІСІЮ</small>
+          </button>
+
+          <button id="btnZero" class="operation-button gray-button">
+            <strong>0 ₴</strong>
+            <small>ВІДМІНА</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="history-panel">
+        <div class="section-heading">
+          <h3>ЖУРНАЛ ОПЕРАЦІЙ</h3>
+          <span>ПОТОЧНИЙ МІСЯЦЬ</span>
+        </div>
+        <div id="history" class="history-list">
+          <p class="empty-history">ОПЕРАЦІЙ ПОКИ НЕМАЄ</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Усі крім крім нас , ви не ми!
+      </footer>
+    </main>
+
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
